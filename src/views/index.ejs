@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách Sản phẩm</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .product-img { width: 60px; height: 60px; object-fit: cover; border-radius: 5px; }
+        .card { border-radius: 15px; border: none; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body>
+<div class="container py-5">
+    <div class="card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-primary fw-bold">📦 Quản lý Sản phẩm</h2>
+            <a href="/add" class="btn btn-primary">+ Thêm mới</a>
+        </div>
+
+        <% if(msg) { %>
+            <div class="alert alert-success alert-dismissible fade show"><%= msg %>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        <% } %>
+
+        <form action="/" method="GET" class="row g-2 mb-4">
+            <div class="col-auto"><input type="text" name="search" class="form-control" placeholder="Tìm tên sản phẩm..."></div>
+            <div class="col-auto"><button type="submit" class="btn btn-outline-primary">Tìm kiếm</button></div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Ảnh</th><th>Tên sản phẩm</th><th>Giá</th><th>Tồn kho</th><th class="text-center">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% products.forEach(p => { %>
+                    <tr>
+                        <td><img src="<%= p.url_image %>" class="product-img"></td>
+                        <td class="fw-bold"><%= p.name %></td>
+                        <td class="text-danger fw-bold"><%= p.price.toLocaleString() %> đ</td>
+                        <td><span class="badge bg-info"><%= p.unit_in_stock %></span></td>
+                        <td class="text-center">
+                            <a href="/product/<%= p.id %>" class="btn btn-sm btn-light">Xem</a>
+                            <a href="/edit/<%= p.id %>" class="btn btn-sm btn-warning">Sửa</a>
+                            <form action="/delete" method="POST" style="display:inline;" onsubmit="return confirm('Xóa sản phẩm này?')">
+                                <input type="hidden" name="id" value="<%= p.id %>">
+                                <input type="hidden" name="url_image" value="<%= p.url_image %>">
+                                <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
